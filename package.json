@@ -1,0 +1,17 @@
+{
+  "name": "winter-snowpost",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Make a winter card offering a friend in cancer care or a caregiver practical help. Export a printable image or an accessible text note entirely in the browser.",
+  "homepage": "https://winterlabs.srv1165436.hstgr.cloud/snowpost/",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test projects/snowpost/card.test.mjs",
+    "start": "python -m http.server 8090 --bind 127.0.0.1 --directory dist",
+    "e2e": "python test/flows.py snowpost"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

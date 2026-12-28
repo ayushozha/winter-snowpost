@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c3834">
+  <meta name="description" content="A private winter postcard editor for making practical offers to a friend in cancer care or a caregiver.">
+  <title>Snowpost · Winter card studio</title>
+  <link rel="icon" href="assets/fox.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+  <symbol viewBox="0 0 32 32" id="restart"><path d="M3 5v7h7M4 12A12 12 0 1 1 5.2 22"/></symbol>
+  <symbol viewBox="0 0 32 32" id="printer"><path d="M8 11V3h16v8M8 24H3V13a2 2 0 0 1 2-2h22a2 2 0 0 1 2 2v11h-5M8 20h16v9H8Z"/><path d="M23 15h1"/></symbol>
+  <symbol viewBox="0 0 32 32" id="down"><path d="M16 3v19M8 14l8 8 8-8M3 20v8h26v-8"/></symbol>
+  <symbol viewBox="0 0 32 32" id="full"><path d="M28 12V4h-8M28 4l-9 9M4 20v8h8M4 28l9-9"/></symbol>
+  <symbol viewBox="0 0 32 32" id="arrow"><path d="m5 10 11 11 11-11"/></symbol>
+  <symbol viewBox="0 0 32 32" id="close"><path d="m5 5 22 22M5 27 27 5"/></symbol>
+</svg>
+<header>
+  <div class="brand"><img src="assets/fox.png" alt="" width="75" height="75">Snowpost</div>
+  <span class="subtitle">Winter card studio</span>
+  <button id="reset"><svg aria-hidden="true"><use href="#restart"/></svg>Start over</button>
+  <button class="border" id="print" disabled><svg aria-hidden="true"><use href="#printer"/></svg>Print card</button>
+</header>
+<main>
+  <section id="surface" aria-label="Live card preview">
+    <figure>
+      <canvas id="card" width="1800" height="1200" role="img" aria-label="Loading winter scene">Your card is also available as a text note in Larger view.</canvas>
+      <figcaption>
+        <span>6 × 4 in <b>·</b> Print preview</span>
+        <button id="expand" disabled>Larger view<svg aria-hidden="true"><use href="#full"/></svg></button>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="inspector" aria-labelledby="title">
+    <h1 id="title">Make a card</h1>
+    <p>For a friend in cancer care or a caregiver.</p>
+    <fieldset>
+      <legend>Winter scene</legend>
+      <div class="scenes">
+        <label title="Winter fox"><input type="radio" name="scene" value="0" checked aria-label="Winter fox"><canvas width="360" height="240" aria-hidden="true"></canvas></label>
+        <label title="Red cardinal"><input type="radio" name="scene" value="1" aria-label="Red cardinal"><canvas width="360" height="240" aria-hidden="true"></canvas></label>
+        <label title="Cabin light"><input type="radio" name="scene" value="2" aria-label="Cabin light"><canvas width="360" height="240" aria-hidden="true"></canvas></label>
+      </div>
+    </fieldset>
+    <label class="field" for="offer">Offer to help</label>
+    <div class="select">
+      <select id="offer"></select>
+      <svg aria-hidden="true"><use href="#arrow"/></svg>
+    </div>
+    <label class="field" for="note">Your note</label>
+    <textarea id="note" maxlength="180" rows="2" placeholder="A small thing I can do this winter…" autocomplete="off" spellcheck="false" aria-describedby="help"></textarea>
+    <label class="inline"><input id="gentle" type="checkbox" checked>Add ‘No need to write back.’</label>
+    <span id="help" role="status"></span>
+    <label class="field" for="name">Sign with</label>
+    <input id="name" autocomplete="off" maxlength="32" type="text" placeholder="Optional first name" spellcheck="false">
+    <button class="primary" id="save" disabled><svg aria-hidden="true"><use href="#down"/></svg>Save as image</button>
+    <output id="state" aria-live="polite">Loading winter art…</output>
+    <noscript>JavaScript is required to compose a card in this browser.</noscript>
+  </section>
+</main>
+<dialog id="large" aria-labelledby="previewTitle">
+  <div class="row"><h2 id="previewTitle">Card preview</h2><button id="done" aria-label="Close preview"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <canvas id="big" width="1800" height="1200" aria-hidden="true"></canvas>
+  <div class="row actions">
+    <button id="text" class="border"><svg aria-hidden="true"><use href="#down"/></svg>Save text version</button>
+    <button id="printBig" class="border"><svg aria-hidden="true"><use href="#printer"/></svg>Print card</button>
+  </div>
+  <p id="equivalent" aria-label="Card text"></p>
+  <p class="tip">For a full-size card, use 100% print scale. You can share the separate text version with anyone who prefers to read the message without the artwork.</p>
+</dialog>
+<dialog id="confirm" aria-labelledby="resetTitle">
+  <div class="row"><h2 id="resetTitle">Start over?</h2></div>
+  <p>This clears all five drafts in this tab and brings back the example card.</p>
+  <div class="row actions"><button class="border" id="keep" autofocus>Keep editing</button><button class="primary" id="clear">Start over</button></div>
+</dialog>
+</body>
+</html>
